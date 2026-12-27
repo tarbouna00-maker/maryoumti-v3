@@ -6,3 +6,252 @@ const files=['IMG_20260822_214037_950.webp','IMG_20240607_013348_894.webp','IMG_
 
 const notes=['بحب إن ببجي كانت بداية حكايتنا، أحلى صدفة بجد.','بحب ضحكتنا والهبل اللي محدش بيفهمه غيرنا.','يا حلو سوالفج، حتى أبسط الكلام وياج له طعم ثاني.','بحب إننا كبرنا وكملنا سوا من أيام الثانوية.','حتى الريد بول بقى ليه ذكرى خاصة بينا.','بحبج لأنج إنتِ، من غير أي أسباب زيادة.'];notes.forEach((n,i)=>{const b=document.createElement('button');b.textContent='🎁 افتحي الهدية '+(i+1);b.onclick=()=>{b.textContent=n;b.classList.add('chosen');celebrate(12)};document.getElementById('cards').append(b)});function celebrate(n=65){for(let i=0;i<n;i++){const el=document.createElement('i');el.className='burst';el.textContent=['✦','♡','✧','❄'][i%4];el.style.left='50vw';el.style.top='45vh';el.style.setProperty('--x',(Math.random()-.5)*innerWidth*1.8+'px');el.style.setProperty('--y',(Math.random()-.5)*innerHeight*1.8+'px');document.body.append(el);setTimeout(()=>el.remove(),1500)}}document.getElementById('seal').onclick=()=>{document.getElementById('wish').hidden=false;celebrate();document.getElementById('wish').scrollIntoView({behavior:'smooth',block:'center'})};document.getElementById('musicfixed').onclick=()=>play.click();document.querySelectorAll('figure img').forEach(im=>im.onclick=()=>{large.src=im.src;photo.showModal()});document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(w=>{if(w!==v)w.pause()}))); 
 </script></body></html>
+
+<style>
+#voiceGift {
+    max-width: 700px;
+    margin: 70px auto;
+    padding: 20px;
+    text-align: center;
+    direction: rtl;
+}
+
+#voiceGift .voice-card {
+    padding: 45px 22px;
+    background: radial-gradient(ellipse at top, #842b40, #310811);
+    border: 2px solid #e8c58a;
+    border-radius: 120px 120px 20px 20px;
+    box-shadow: 0 0 45px #e8c58a33;
+    color: #f8e8ca;
+}
+
+#voiceGift .voice-heart {
+    font-size: 65px;
+    color: #e8c58a;
+    animation: voicePulse 2s infinite;
+}
+
+@keyframes voicePulse {
+    50% {
+        transform: scale(1.15);
+        filter: drop-shadow(0 0 20px gold);
+    }
+}
+
+#voiceGift audio {
+    width: 100%;
+    max-width: 420px;
+    margin: 20px auto;
+}
+
+#voiceGift .voice-wave {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    height: 65px;
+}
+
+#voiceGift .voice-wave span {
+    width: 4px;
+    height: 12px;
+    background: #e8c58a;
+    border-radius: 10px;
+}
+
+#voiceGift.listening .voice-wave span {
+    animation: voiceWave .8s ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+}
+
+@keyframes voiceWave {
+    from { height: 8px; }
+    to { height: var(--height); }
+}
+
+#voiceGift .voice-reply {
+    margin-top: 35px;
+    padding: 25px 18px;
+    background: #f8e8ca;
+    color: #641323;
+    border-radius: 18px;
+}
+
+#voiceGift textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 150px;
+    padding: 15px;
+    border: 1px solid #842b40;
+    border-radius: 12px;
+    background: #fffaf0;
+    color: #641323;
+    font: inherit;
+    resize: vertical;
+}
+
+#voiceGift button {
+    background: #641323;
+    color: #f8e8ca;
+    border: 1px solid #e8c58a;
+    border-radius: 30px;
+    padding: 15px 25px;
+    margin-top: 15px;
+    font: inherit;
+    cursor: pointer;
+    transition: .3s;
+}
+
+#voiceGift button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 20px #e8c58a;
+}
+
+#voiceReply[hidden] {
+    display: none !important;
+}
+</style>
+
+<section id="voiceGift">
+    <div class="voice-card">
+
+        <div class="voice-heart">♡</div>
+
+        <p>ONE MORE SURPRISE</p>
+
+        <h2>من قلبي ليج يا مريومتي</h2>
+
+        <p>
+            مش كل الكلام ينفع يتكتب،
+            وفي كلام حبيت تسمعيه بصوتي.
+        </p>
+
+        <div class="voice-wave" id="voiceWave"></div>
+
+        <audio id="myVoice" controls preload="metadata">
+            <source src="assets/voice.mp4" type="audio/mp4">
+        </audio>
+
+        <p id="voiceStatus">
+            اسمعيني للآخر يا بعد قلبي ♡
+        </p>
+
+        <div class="voice-reply" id="voiceReply" hidden>
+
+            <h2 style="color:#641323">
+                والحين دورج يا بعد عمري
+            </h2>
+
+            <p>
+                عايزة أعرف حسيتي بإيه وإنتِ بتشوفي
+                هديتك، قوليلي كل اللي في قلبك.
+                أحب أسمع كلامج يا مريومتي.
+            </p>
+
+            <textarea
+                id="maryoumtiMessage"
+                placeholder="اكتبيلي اللي في قلبج هنا... ♡"
+            ></textarea>
+
+            <button type="button" id="sendMaryoumti">
+                طرشيلي كلامج يا بعد قلبي ♡
+            </button>
+
+            <p id="replyStatus"></p>
+
+        </div>
+    </div>
+</section>
+
+<script>
+(function () {
+    const gift = document.getElementById("voiceGift");
+    const voice = document.getElementById("myVoice");
+    const wave = document.getElementById("voiceWave");
+    const reply = document.getElementById("voiceReply");
+    const status = document.getElementById("voiceStatus");
+
+    let pausedMusic = [];
+
+    for (let i = 0; i < 35; i++) {
+        const bar = document.createElement("span");
+
+        bar.style.setProperty(
+            "--height",
+            (15 + Math.random() * 45) + "px"
+        );
+
+        bar.style.setProperty(
+            "--delay",
+            (Math.random() * 0.8) + "s"
+        );
+
+        wave.appendChild(bar);
+    }
+
+    voice.addEventListener("play", function () {
+
+        document.querySelectorAll("audio, video").forEach(media => {
+            if (media !== voice && !media.paused) {
+                if (!pausedMusic.includes(media)) {
+                    pausedMusic.push(media);
+                }
+                media.pause();
+            }
+        });
+
+        gift.classList.add("listening");
+        status.textContent = "بحبج يا مريومتي ♡";
+    });
+
+    voice.addEventListener("pause", function () {
+        gift.classList.remove("listening");
+    });
+
+    voice.addEventListener("ended", function () {
+        gift.classList.remove("listening");
+
+        status.textContent = "وهفضل أختارج لآخر عمري ♡";
+
+        reply.hidden = false;
+
+        pausedMusic.forEach(media => {
+            media.play().catch(() => {});
+        });
+
+        pausedMusic = [];
+
+        reply.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    });
+
+    document.getElementById("sendMaryoumti")
+        .addEventListener("click", function () {
+
+        const message = document
+            .getElementById("maryoumtiMessage")
+            .value.trim();
+
+        const replyStatus = document
+            .getElementById("replyStatus");
+
+        if (!message) {
+            replyStatus.textContent =
+                "اكتبيلي حاجة الأول يا هبلة ♡";
+            return;
+        }
+
+        const phone = "201011442455";
+
+        const url = "https://wa.me/" + phone
+            + "?text=" + encodeURIComponent(message);
+
+        replyStatus.textContent =
+            "كملي الإرسال على واتساب يا بعد قلبي ♡";
+
+        window.open(url, "_blank", "noopener");
+    });
+})();
+</script>
